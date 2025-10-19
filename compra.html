@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Construmaq</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-tools"></i> Construmaq</h1>
+                    <p>Finalize sua compra</p>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                    <a href="compra.html" class="nav-link active"><i class="fas fa-shopping-cart"></i> Carrinho</a>
+                    <a href="controle.html" class="nav-link"><i class="fas fa-chart-bar"></i> Painel</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="checkout-container">
+            <!-- Carrinho -->
+            <section class="carrinho-section">
+                <h2><i class="fas fa-shopping-cart"></i> Seu Carrinho</h2>
+                <div id="carrinho-itens" class="carrinho-itens">
+                    <!-- Itens do carrinho serão carregados aqui -->
+                </div>
+                <div class="carrinho-total">
+                    <div class="total-info">
+                        <div class="total-item">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="total-item">
+                            <span>Frete:</span>
+                            <span id="frete">R$ 0,00</span>
+                        </div>
+                        <div class="total-item total-final">
+                            <span><strong>Total:</strong></span>
+                            <span id="total-geral"><strong>R$ 0,00</strong></span>
+                        </div>
+                    </div>
+                    <button onclick="avancarParaEntrega()" class="btn btn-primary btn-large" id="btn-continuar">
+                        <i class="fas fa-arrow-right"></i> Continuar para Entrega
+                    </button>
+                </div>
+            </section>
+
+            <!-- Formulário de Entrega (inicialmente oculto) -->
+            <section id="form-entrega" class="form-section" style="display: none;">
+                <h2><i class="fas fa-truck"></i> Dados de Entrega</h2>
+                <form id="form-compra" onsubmit="finalizarCompra(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cliente"><i class="fas fa-user"></i> Nome Completo *</label>
+                            <input type="text" id="cliente" placeholder="Seu nome completo" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> E-mail *</label>
+                            <input type="email" id="email" placeholder="seu@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone"><i class="fas fa-phone"></i> Telefone *</label>
+                            <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cep"><i class="fas fa-map-marker-alt"></i> CEP *</label>
+                            <input type="text" id="cep" placeholder="00000-000" required onblur="calcularFrete()">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endereco"><i class="fas fa-road"></i> Endereço *</label>
+                            <input type="text" id="endereco" placeholder="Rua, Avenida, etc." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numero"><i class="fas fa-hashtag"></i> Número *</label>
+                            <input type="text" id="numero" placeholder="123" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complemento"><i class="fas fa-building"></i> Complemento</label>
+                            <input type="text" id="complemento" placeholder="Apto, Bloco, etc.">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bairro"><i class="fas fa-map"></i> Bairro *</label>
+                            <input type="text" id="bairro" placeholder="Seu bairro" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cidade"><i class="fas fa-city"></i> Cidade *</label>
+                            <input type="text" id="cidade" placeholder="Sua cidade" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estado"><i class="fas fa-flag"></i> Estado *</label>
+                            <select id="estado" required>
+                                <option value="">Selecione</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="PR">Paraná</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Resumo do Pedido -->
+                    <div class="resumo-pedido">
+                        <h3><i class="fas fa-receipt"></i> Resumo do Pedido</h3>
+                        <div id="resumo-itens">
+                            <!-- Itens do resumo serão preenchidos via JavaScript -->
+                        </div>
+                        <div class="resumo-total">
+                            <div class="total-line">
+                                <span>Subtotal:</span>
+                                <span id="resumo-subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Frete:</span>
+                                <span id="resumo-frete">R$ 0,00</span>
+                            </div>
+                            <div class="total-line final">
+                                <span><strong>Total:</strong></span>
+                                <span id="resumo-total"><strong>R$ 0,00</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" onclick="voltarParaCarrinho()" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Voltar ao Carrinho
+                        </button>
+                        <button type="submit" class="btn btn-success btn-large">
+                            <i class="fas fa-check"></i> Finalizar Compra
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div id="resultado" class="resultado-modal" style="display: none;">
+        <div class="resultado-content">
+            <div id="resultado-mensagem">
+                <!-- Mensagem de resultado será preenchida via JavaScript -->
+            </div>
+            <button onclick="fecharResultado()" class="btn btn-primary">Fechar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construmaq - Equipamentos Profissionais</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-tools"></i> Construmaq</h1>
+                    <p>Equipamentos Profissionais</p>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                    <a href="compra.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Carrinho (<span id="cart-count">0</span>)</a>
+                    <a href="controle.html" class="nav-link"><i class="fas fa-chart-bar"></i> Painel</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Equipamentos Profissionais para Construção Civil</h2>
+                <p>Maior variedade em ferramentas e máquinas para sua obra</p>
+                <a href="#produtos" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Ver Produtos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section id="produtos" class="produtos-section">
+        <div class="container">
+            <h2 class="section-title">Nossos Produtos</h2>
+            <div class="filtros">
+                <button class="filtro-btn active" data-categoria="todos">Todos</button>
+                <button class="filtro-btn" data-categoria="betoneiras">Betoneiras</button>
+                <button class="filtro-btn" data-categoria="compactadores">Compactadores</button>
+                <button class="filtro-btn" data-categoria="ferramentas">Ferramentas</button>
+                <button class="filtro-btn" data-categoria="geradores">Geradores</button>
+            </div>
+
+            <div class="grid-produtos" id="grid-produtos">
+                <!-- Produtos serão carregados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Entrega Rápida</h3>
+                    <p>Entregamos em todo o Brasil</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantia</h3>
+                    <p>12 meses de garantia</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Parcele</h3>
+                    <p>Em até 12x sem juros</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Suporte</h3>
+                    <p>Atendimento especializado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-tools"></i> Construmaq</h3>
+                    <p>Há mais de 15 anos fornecendo equipamentos de qualidade para construção civil.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (11) 4002-8922</p>
+                    <p><i class="fas fa-envelope"></i> contato@construmaq.com.br</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horário</h4>
+                    <p>Seg - Sex: 8h às 18h</p>
+                    <p>Sábado: 8h às 12h</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Construmaq. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal do Produto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-product-details">
+                <!-- Conteúdo do modal será preenchido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
